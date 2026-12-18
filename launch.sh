@@ -31,7 +31,7 @@ attach_ip() {
 
 launch() {  # shape image [extra args]
   local shape=$1 img=$2; shift 2
-  oci compute instance launch -c "$TENANCY" --availability-domain "$AD" --display-name "$NAME" \
+  oci compute instance launch --no-retry -c "$TENANCY" --availability-domain "$AD" --display-name "$NAME" \
     --shape "$shape" "$@" --image-id "$img" --subnet-id "$SUBNET" --assign-public-ip false \
     --ssh-authorized-keys-file "$SSH_KEY_FILE" --boot-volume-size-in-gbs 50 \
     --query 'data.id' --raw-output 2>&1
