@@ -1,7 +1,7 @@
 name: launch
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -49,7 +49,11 @@ jobs:
           SSH_KEY_FILE: /home/runner/.oci/ssh.pub
           SUPPRESS_LABEL_WARNING: "True"
         run: |
-          bash launch.sh | tee out.txt
+          for round in 1 2; do              # two rounds per run, about 2 minutes apart
+            bash launch.sh | tee out.txt
+            grep -q '^LAUNCHED ' out.txt && break
+            [ "$round" = 1 ] && sleep 120
+          done
           if grep -q '^LAUNCHED ' out.txt; then echo "launched=true" >> "$GITHUB_OUTPUT"; fi
       - name: Tell the owner and stop
         if: steps.try.outputs.launched == 'true'
