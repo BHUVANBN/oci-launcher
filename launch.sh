@@ -59,6 +59,6 @@ for spec in A1_2_12 A1_1_6 MICRO; do
   fi
   msg=$(grep -oE '"message": "[^"]*"' <<<"$out" | head -1)
   echo "$spec: ${msg:-$(tail -c 300 <<<"$out")}"
-  sleep 5
+  sleep 60   # Oracle throttles launches that come close together
 done
 echo "NO_CAPACITY"
